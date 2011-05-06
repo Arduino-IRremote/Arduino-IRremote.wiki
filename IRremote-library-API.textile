@@ -1,0 +1,52 @@
+The API uses an _IRsend_ object to send a code, and an _IRrecv_ object to receive a code.  The library cannot send and receive at the same time, but can switch between sending and receiving.
+
+h3. Sending
+
+h6. IRsend irsend();
+
+Creates a send object
+
+h6. irsend.sendNEC(data, bits)
+
+Sends the value as an NEC-format IR code.  bits specifies the length of the code, typically 16.
+
+h6. irsend.sendSony(data, bits)
+
+Sends the value as a Sony-format IR code.
+
+h6. irsend.sendRC5(data, bits)
+
+Sends the value as a RC5-format IR code.
+
+h6. irsend.sendRC6(data, bits)
+
+Sends the value as a RC6-format IR code.
+
+h6. irsend.sendRaw(buf, len, hertz)
+
+Sends a code corresponding to the buffer of raw durations.
+
+h3. Receiving
+
+h6. IRrecv irrecv(pin);
+
+Creates a receiver object.
+
+h6. irrecv.enableIRIn();
+
+Starts listening for an IR code.
+
+h6. int irrecv.decode(&results)
+
+Returns 1 if there is a received code available, and 0 otherwise.  
+The fields of _results_ are:
+@decode_type@: NEC, SONY, RC5, RC6, or UNKNOWN
+@value@: the received code value
+@bits@: The number of bits received
+@rawbuf[]@: Raw durations
+@rawlen@: Number of records in _rawbuf_
+
+h6. irrecv.resume()
+
+This must be called after _irrecv.decode()_ to resume listening for a code.
+
