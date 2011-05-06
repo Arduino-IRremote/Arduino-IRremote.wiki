@@ -1,5 +1,7 @@
 The Arduino IRremote library lets you control your Arduino through a standard infrared remote control, or use your Arduino to control other devices (TV, stereo, etc).
 
+To download and install, go to the [[Arduino-IRremote github page|https://github.com/shirriff/Arduino-IRremote]].
+
 This wiki has documentation (under development):
 
 <li>[[Hardware setup]]
