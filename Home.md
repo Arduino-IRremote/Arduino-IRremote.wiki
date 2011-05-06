@@ -12,4 +12,8 @@ This wiki has documentation (under development):
 
 <li>[[IRremote projects]]
 
+<li>[[Types of IR codes]]
+
+<li>[[The internals]]
+
 For more details, see the blog post [[A Multi-Protocol Infrared Remote Library for the Arduino|http://www.arcfn.com/2009/08/multi-protocol-infrared-remote-library.html]]
