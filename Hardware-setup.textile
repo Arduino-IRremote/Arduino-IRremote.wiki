@@ -1,3 +1,5 @@
+!http://files.arcfn.com/images/arduino-ir.jpg!
+
 h3. Input
 
 The library can use any of the digital input signals to receive the input from a 38KHz IR receiver module.  It has been
@@ -10,3 +12,4 @@ h3. Output
 
 For output, connect an IR LED and appropriate resistor to PWM output pin 3.  Make sure the polarity of the LED is correct, or it won't illuminate - the long lead is positive.  I used a NTE 3027 LED (because that's what was
 handy) and 100 ohm resistor; the range is about 15 feet.  For additional range, you can amplify the output with a transistor.
+
