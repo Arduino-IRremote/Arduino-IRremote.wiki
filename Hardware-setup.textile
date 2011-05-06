@@ -1,0 +1,13 @@
+h3. Input
+
+The library can use any of the digital input signals to receive the input from a 38KHz IR receiver module.  It has been
+tested with the Radio Shack <a href="http://www.radioshack.com/product/index.jsp?productId=2049727">276-640</a> IR receiver and the Panasonic <a href="http://www.adafruit.com/index.php?main_page=product_info&cPath=35&products_id=157">PNA4602</a>.  Simply wire power to pin 1, ground to pin 2, and the pin 3 output to an Arduino digital input pin, e.g. 11.  These receivers provide a filtered and demodulated inverted logic level output; you can't just use a photodiode or phototransistor.  I have found these detectors have pretty good range and easily work across a room.  
+<p> 
+
+!http://arcfn.com/images/ir-schematic.png!
+
+<font color=Red>Hi</font>
+h3. Output
+
+For output, connect an IR LED and appropriate resistor to PWM output pin 3.  Make sure the polarity of the LED is correct, or it won't illuminate - the long lead is positive.  I used a NTE 3027 LED (because that's what was
+handy) and 100 ohm resistor; the range is about 15 feet.  For additional range, you can amplify the output with a transistor.
