@@ -40,12 +40,14 @@ h6. int irrecv.decode(&results)
 
 Returns 1 if there is a received code available, and 0 otherwise.  
 The fields of _results_ are:
-@decode_type@: NEC, SONY, RC5, RC6, or UNKNOWN
-@value@: the received code value
-@bits@: The number of bits received
-@rawbuf[]@: Raw durations
-@rawlen@: Number of records in _rawbuf_
 
+<table>
+<tr><td>@decode_type@</td><td>NEC, SONY, RC5, RC6, or UNKNOWN</td></tr>
+<tr><td>@value@</td><td>the received code value</td></tr>
+<tr><td>@bits@</td><td>The number of bits received</td></tr>
+<tr><td>@rawbuf[]@</td><td>Raw durations</td></tr>
+<tr><td>@rawlen@</td><td>Number of records in _rawbuf_</td></tr>
+</table>
 h6. irrecv.resume()
 
 This must be called after _irrecv.decode()_ to resume listening for a code.
