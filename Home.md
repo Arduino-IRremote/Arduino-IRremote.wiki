@@ -5,7 +5,7 @@ To download and install, go to the [[Arduino-IRremote github page|https://github
 This wiki has documentation (under development):
 
 <li>[[Hardware setup]]
-
+<li>[[Sending with the IRremote library]]
 <li>[[IRremote library API]]
 
 <li>[[Receiving with the IRremote library]]
