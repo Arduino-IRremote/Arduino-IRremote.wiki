@@ -1,0 +1,15 @@
+Many projects have been built with the IRremote library
+
+<p>
+<li>[[Arduino Infrared, Blue Robot challenge|http://www.abluestar.com/blog/arduino-infrared-blue-robot-challenge-burning-man-and-superman/]]
+<li>Controlling a [[pedestrian sign|http://arcfn.com/2010/01/dont-walk-controlling-pedestrian-sign.html]] with a remote.
+<li>Extending the library to [[arbitrary remotes|http://arcfn.com/2010/01/using-arbitrary-remotes-with-arduino.html]]
+<li>[[Controlling my stereo|http://arcfn.com/2009/11/controlling-your-stereo-over-web-with.html]] over the web.
+<li>[["Universal remote|http://arcfn.com/2009/09/arduino-universal-remote-record-and.html]] to record and playback IR codes.
+<li>[[Infrared bubble maker|http://arcfn.com/2009/11/ir-bubbles-controlling-relay-with.html]] project.
+<li>[[Using the library to detect IR beam breaks|http://www.arcfn.com/2010/03/detecting-ir-beam-break-with-arduino-ir.html]]
+<li>[[electrosthetics|http://electrosthetics.blogspot.com/2009/11/arduino-universal-remote-and-more.html|]] used the library to control a home theater receiver.
+<li>[[Arduino: Redefining the TV Remote|http://luckylarry.co.uk/2010/06/arduino-redefining-the-tv-remote/]] - using the library and an ultrasonic sensor to control a TV by waving your hand.
+<li>[[Arduino: Infrarot-Receiver Module|http://www.hobby-werkstatt-blog.de/arduino/286-arduino-infrarot-receiver-module.php]] a 4WD controller (German page)
+<li>[[Smart Lock with Remote Controlled Light|http://www.tehnorama.ro/smart-lock-controlled-light-with-remote-temperature-led-graph/]] (Romanian page)
+
