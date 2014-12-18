@@ -2,7 +2,7 @@ The API uses an _IRsend_ object to send a code, and an _IRrecv_ object to receiv
 
 h3. Sending
 
-h6. IRsend irsend();
+h6. IRsend irsend;
 
 Creates a send object
 
