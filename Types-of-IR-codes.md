@@ -1,15 +1,15 @@
 The IRremote library treats the different protocols as follows:
 <p> 
-NEC: 32 bits are transmitted, most-significant bit first. (<a href="http://www.sbprojects.com/knowledge/ir/nec.htm">protocol details</a>)
+NEC: 32 bits are transmitted, most-significant bit first. (<a href="http://www.sbprojects.com/knowledge/ir/nec.php">protocol details</a>)
 <p> 
-Sony: 12 or more bits are transmitted, most-significant bit first.  Typically 12 or 20 bits are used.  Note that the official protocol is least-significant bit first.  (<a href="http://www.sbprojects.com/knowledge/ir/sirc.htm">protocol details</a>)  For more details, I've written an article that describes the Sony protocol in much more detail: <a href="http://www.arcfn.com/2010/03/understanding-sony-ir-remote-codes-lirc.html">Understanding Sony IR remote codes</a>.
+Sony: 12 or more bits are transmitted, most-significant bit first.  Typically 12 or 20 bits are used.  Note that the official protocol is least-significant bit first.  (<a href="http://www.sbprojects.com/knowledge/ir/sirc.php">protocol details</a>)  For more details, I've written an article that describes the Sony protocol in much more detail: <a href="http://www.arcfn.com/2010/03/understanding-sony-ir-remote-codes-lirc.html">Understanding Sony IR remote codes</a>.
 <p> 
 RC5: 12 or more bits are transmitted most-significant bit first.  The message starts with the two start bits,
-which are not part of the code values.  (<a href="http://www.sbprojects.com/knowledge/ir/rc5.htm">protocol details</a>)
+which are not part of the code values.  (<a href="http://www.sbprojects.com/knowledge/ir/rc5.php">protocol details</a>)
 <p> 
 RC6: 20 (typically) bits are transmitted, most-significant bit first.  The message starts with a leader pulse, and a start bit,
 which is not part of the code values.
-The fourth bit is transmitted double-wide, since it is the trailer bit.  (<a href="http://www.sbprojects.com/knowledge/ir/rc6.htm">protocol details</a>)
+The fourth bit is transmitted double-wide, since it is the trailer bit.  (<a href="http://www.sbprojects.com/knowledge/ir/rc6.php">protocol details</a>)
 <p> 
 For Sony and RC5/6, each
 transmission must be repeated 3 times as specified in the protocol.  The transmission code does not
