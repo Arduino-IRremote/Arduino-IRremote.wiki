@@ -10,7 +10,7 @@ This documents the API for adding
 
  **Usage:** This function is very useful when using Analysir to get the raw IR data
  , or when you have the raw data available. It can also be useful when working
- through adding a new protocl to the library.
+ through adding a new protocol to the library.
 
  (unsigned int buf[], unsigned char len. unsigned char hz)
 
@@ -73,7 +73,7 @@ void loop
  **Description**:
 
  This works by enabling PWM output on the IR send pin and then calling
- `custom_delay_ms()` with the time specified.
+ `custom_delay_usec()` with the time specified.
 
 - space:
 
@@ -85,12 +85,12 @@ void loop
 
  **Arguments:**
 
- time   : specifes the number of microseconds for the space
+ time   : specifies the number of microseconds for the space
 
  **Description:**
 
- This workes by disabling PWM output on the IR send pin and then calling
- `custom_delay_ms()` with the time specified.
+ This works by disabling PWM output on the IR send pin and then calling
+ `custom_delay_usec()` with the time specified.
 
 - enableIROut:
 
