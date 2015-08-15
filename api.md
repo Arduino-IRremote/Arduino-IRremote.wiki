@@ -102,6 +102,11 @@ void loop
 
  **Arguments:**
 
+ khz    : controls modulation frequency in kilohertz
+
+ **Description:**
+
+
 
 
 
