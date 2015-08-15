@@ -105,9 +105,20 @@ void loop
  khz    : controls modulation frequency in kilohertz
 
  **Description:**
+ Disables the Timer interrupt and then sets up PWM output on the send pin.
+ Lastly, it sets up the carrier frequency using `khz`.
 
+- custom_delay_usec:
 
+ **Usage:** Allows us to workaround Arduino's delayMicroseconds limit.
 
+ (unsigned long uSecs)
 
+ **Arguments:**
 
+ uSecs:  : Specifies the duration of the delay.
 
+ **Description:**
+
+ A custom delay function that works by calling on micros() and checking for
+ overflow.
