@@ -59,6 +59,55 @@ void loop
 
  ```
 
- 
+- mark:
+
+ **Usage:**
+ To send an IR mark for the specified number of microseconds 
+
+ (int time)
+
+ **Arguments:**
+
+ time  : specifies the number of microseconds for the mark
+
+ **Description**:
+
+ This works by enabling PWM output on the IR send pin and then calling
+ `custom_delay_ms()` with the time specified.
+
+- space:
+
+ **Usage:** 
+ To leave the PWM output of the send pin off for the specified number of
+ microseconds. A space is no output.
+
+ (int time)
+
+ **Arguments:**
+
+ time   : specifes the number of microseconds for the space
+
+ **Description:**
+
+ This workes by disabling PWM output on the IR send pin and then calling
+ `custom_delay_ms()` with the time specified.
+
+- enableIROut:
+
+ **Usage:**
+ To enable IR output. the khz value controls the modulation frequency in
+ kilohertz.
+
+ (int khz)
+
+ **Arguments:**
+
+ khz    : controls modulation frequency in kilohertz
+
+ **Description:**
+
+
+
+
 
 
