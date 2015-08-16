@@ -122,3 +122,23 @@ void loop
 
  A custom delay function that works by calling on micros() and checking for
  overflow.
+
+## IRReceive
+
+- decode
+
+ **Usage:**
+
+ Decodes the received IR message. Returns `1` if data is ready,
+ otherwise returning `0`
+
+ (decode_results *results)
+ 
+ **Arguments:**
+
+ results:  a pointer to the decoded results
+
+ **Description:**
+
+ Decodes the received IR message and stores it in `results`
+
