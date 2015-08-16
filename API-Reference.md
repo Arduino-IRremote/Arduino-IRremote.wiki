@@ -16,11 +16,14 @@ This documents the API for adding
 
  Arguments:
 
- buf[] : An array of unsigned integers which contains the raw ir data.<br>
+ buf[] : An array of unsigned integers which contains the raw ir data.
+
  len   : An unsigned char which has value of the length of the buffer, see the
- 				 examples to determine this value.<br>
+ 				 examples to determine this value.
+
  hz    : An unsigned char which has the value of the IR carrier frequency in
- 				 khz.<br>
+ 				 khz.
+
  				 TODO: Rename this to khz as the value stored is Khz not hz.
 
  **Description:**
@@ -141,4 +144,3 @@ void loop
  **Description:**
 
  Decodes the received IR message and stores it in `results`
-
