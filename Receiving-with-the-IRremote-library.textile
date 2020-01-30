@@ -2,7 +2,7 @@ This page gives some simple examples of how to receive IR codes with the IRremot
 
 h1. Receiving and printing a code
 
-The following sketch will receive codes and print them to the serial port.  This sketch is very useful for testing IR receiving, and for determining what code values to use in your code.  A slightly more complex version is in the examples directory as [[IRrecvDump|https://github.com/shirriff/Arduino-IRremote/blob/master/examples/IRrecvDump/IRrecvDump.pde]].
+The following sketch will receive codes and print them to the serial port.  This sketch is very useful for testing IR receiving, and for determining what code values to use in your code.  A slightly more complex version is in the examples directory as [[IRrecvDump|https://github.com/shirriff/Arduino-IRremote/blob/master/examples/IRrecvDump/IRrecvDump.ino]].
 
 This sketch also illustrates how to perform an action while a button is pressed.  In this example, the action is writing to the serial port.
 
