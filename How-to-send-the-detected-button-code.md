@@ -42,7 +42,6 @@ void loop() {
       case DISH: printDemo("sendDISH"); break;
       case SHARP: printDemo("sendSharp"); break;
       case DENON: printDemo("sendDenon"); break;
-      case PRONTO: printDemo("sendPronto"); break;
       case LEGO_PF: printDemo("sendLegoPowerFunctions"); break;
       default:
         Serial.print(infraRedReceiverResults.decode_type);
@@ -57,7 +56,6 @@ void loop() {
 }
 
 void printDemo(const char *functionName){
-  Serial.print(functionName);
   Serial.print(functionName);
   Serial.print("(0x");
   Serial.print(infraRedReceiverResults.value, HEX);
