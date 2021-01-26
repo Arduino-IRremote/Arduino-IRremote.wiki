@@ -1,4 +1,5 @@
 This page gives some simple examples of how to receive IR codes with the IRremote Arduino library.
+More examples can be found in the ["example collection of this library":https://github.com/Arduino-IRremote/Arduino-IRremote/tree/master/examples]. 
 
 h1. Receiving and printing a code
 
@@ -9,19 +10,19 @@ This sketch also illustrates how to perform an action while a button is pressed.
 
 ```cpp
 #include <IRremote.h>
-IRrecv irrecv(11); // Receive on pin 11
-decode_results results;
+int IR_RECEIVE_PIN = 11; // Receive on pin 11
 
 void setup()
 {
   Serial.begin(9600);
-  irrecv.enableIRIn(); // Start the receiver
+  IrReceiver.begin(IR_RECEIVE_PIN, ENABLE_LED_FEEDBACK); // Start the receiver, enable feedback LED, take LED feedback pin from the internal boards definition
+
 }
 
 void loop() {
-  if (irrecv.decode(&results)) {
-    Serial.println(results.value, HEX);
-    irrecv.resume(); // Continue receiving
+  if (IrReceiver.decode()) {
+    IrReceiver.printIRResultShort(&Serial);
+    IrReceiver.resume(); // Continue receiving
   }
 }
 ```
@@ -39,25 +40,24 @@ In this example, the LED is turned on when the button is pressed, and off when t
 long lastPressTime = 0;
 int state = LOW;
 
-IRrecv irrecv(11);
-decode_results results;
+int IR_RECEIVE_PIN = 11; // Receive on pin 11
 
 void setup()
 {
   pinMode(LED_PIN, OUTPUT);  // Status on pin 3 LED
-  irrecv.enableIRIn(); // Start the receiver
+  IrReceiver.begin(IR_RECEIVE_PIN, ENABLE_LED_FEEDBACK); // Start the receiver, enable feedback LED, take LED feedback pin from the internal boards definition
 }
 
 void loop() {
-  if (irrecv.decode(&results)) {
-    if (1) {  // Can check for a specific button here
+  if (IrReceiver.decode()) {
+    if (1) {  // Can check for a specific button here e.g. if (IrReceiver.decodedIRData.command == 0x11) {
       if (state == LOW) { 
         state = HIGH;  // Button pressed, so set state to HIGH
         digitalWrite(LED_PIN, HIGH);
       }
       lastPressTime = millis();
     }
-    irrecv.resume(); // Receive the next value
+    IrReceiver.resume(); // Receive the next value
   }
   if (state == HIGH && millis() - lastPressTime > MAX_TIME) {
     state = LOW; // Haven't heard from the button for a while, so not pressed
@@ -77,19 +77,18 @@ This sketch illustrates how to use a button on the remote as a toggle.  Press a 
 #define MAX_TIME 150
 #define LED_PIN 3
 
-IRrecv irrecv(11);
-decode_results results;
+int IR_RECEIVE_PIN = 11; // Receive on pin 11
 long lastPressTime = 0;
 int state = LOW;
 
 void setup()
 {
   pinMode(LED_PIN, OUTPUT);
-  irrecv.enableIRIn(); // Start the receiver
+  IrReceiver.begin(IR_RECEIVE_PIN, ENABLE_LED_FEEDBACK); // Start the receiver, enable feedback LED, take LED feedback pin from the internal boards definition
 }
 
 void loop() {
-  if (irrecv.decode(&results)) {
+  if (IrReceiver.decode()) {
     if (1) {
       if (millis() - lastPressTime > MAX_TIME) {
         // It's been a while since the last press, so this
@@ -100,7 +99,7 @@ void loop() {
       }
       lastPressTime = millis();
     }
-    irrecv.resume(); // Receive the next value
+    IrReceiver.resume(); // Receive the next value
   }
 }
 ```
