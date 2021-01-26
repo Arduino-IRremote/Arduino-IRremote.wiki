@@ -1,12 +1,10 @@
 Using an infrared receiver with an Arduino containing the bellow code, you will be able to send the same detected code with the library.
 
-The expected output for each pressed button is:
+The expected output for each pressed button is e.g.:
 
 ```c
-irsend.sendNEC(0x20DF22DD, 32);
-irsend.sendNEC(0x20DFE01F, 32);
-irsend.sendSAMSUNG(0xB24D7B84, 32);
-irsend.sendNEC(0x20DFC23D, 32);
+irsend.sendNEC(0x47, 0x11);
+irsend.sendSAMSUNG(0x47, 0x11);
 ```
 
 Arduino code to detect pressed buttons:
@@ -14,19 +12,16 @@ Arduino code to detect pressed buttons:
 ```c
 #include <IRremote.h>
 
-int infraRedReceiverPin = 8;
-
-IRrecv infraRedReceiver(infraRedReceiverPin);
-decode_results infraRedReceiverResults;
+int IR_RECEIVE_PIN = 11;
 
 void setup() {
   Serial.begin(9600);
-  infraRedReceiver.enableIRIn();
+    IrReceiver.begin(IR_RECEIVE_PIN, ENABLE_LED_FEEDBACK); // Start the receiver, enable feedback LED, take LED feedback pin from the internal boards definition
 }
 
 void loop() {
-  if (infraRedReceiver.decode(&infraRedReceiverResults)) {
-    switch(infraRedReceiverResults.decode_type) {
+  if (IrReceiver.decode()) {
+    switch(IrReceiver.decodedIRData.protocol) {
       case RC5: printDemo("sendRC5"); break;
       case RC6: printDemo("sendRC6"); break;
       case NEC: printDemo("sendNEC"); break;
@@ -35,32 +30,24 @@ void loop() {
       case JVC: printDemo("sendJVC"); break;
       case SAMSUNG: printDemo("sendSAMSUNG"); break;
       case WHYNTER: printDemo("sendWhynter"); break;
-      case AIWA_RC_T501: printDemo("sendAiwaRCT501"); break;
       case LG: printDemo("sendLG"); break;
-      case SANYO: printDemo("sendSanyo"); break;
-      case MITSUBISHI: printDemo("sendMitsubishi"); break;
-      case DISH: printDemo("sendDISH"); break;
       case SHARP: printDemo("sendSharp"); break;
       case DENON: printDemo("sendDenon"); break;
       case LEGO_PF: printDemo("sendLegoPowerFunctions"); break;
       default:
-        Serial.print(infraRedReceiverResults.decode_type);
-        Serial.print(" | ");
-        Serial.print(infraRedReceiverResults.value, HEX);
-        Serial.print(" | ");
-        Serial.println(infraRedReceiverResults.bits);
+        IrReceiver.printIRResultShort(&Serial);
     }
     
-    infraRedReceiver.resume();
+    IrReceiver.resume();
   }
 }
 
 void printDemo(const char *functionName){
   Serial.print(functionName);
   Serial.print("(0x");
-  Serial.print(infraRedReceiverResults.value, HEX);
-  Serial.print(", ");
-  Serial.print(infraRedReceiverResults.bits);
+  Serial.print(IrReceiver.decodedIRData.address, HEX);
+  Serial.print(", 0x");
+  Serial.print(IrReceiver.decodedIRData.command, HEX);
   Serial.println(");");
 }
 ```
@@ -71,15 +58,16 @@ Using the detectd code:
 ```c
 #include <IRremote.h>
 
-IRsend irsend;
+int SEND_BUTTON_PIN = 12;
 
 void setup()
 {
+    IrSender.begin(true); // Enable feedback LED,
 }
 
 void loop() {
   // Send the code:
-  irsend.sendSAMSUNG(0xB24D7B84, 32);
+  IrSender.sendSAMSUNG(0x47, 0x11);
     
   // Wait 10 seconds to send it again:
   delay(10000);
