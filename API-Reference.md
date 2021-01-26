@@ -6,7 +6,7 @@ This documents the API for adding
 
 ## IRSend
 
- - sendRaw:
+### sendRaw:
 
  **Usage:** This function is very useful when using Analysir to get the raw IR data
  , or when you have the raw data available. It can also be useful when working
@@ -62,7 +62,7 @@ void loop
 
  ```
 
-- mark:
+### mark:
 
  **Usage:**
  To send an IR mark for the specified number of microseconds 
@@ -78,7 +78,7 @@ void loop
  This works by enabling PWM output on the IR send pin and then calling
  `custom_delay_usec()` with the time specified.
 
-- space:
+### space:
 
  **Usage:** 
  To leave the PWM output of the send pin off for the specified number of
@@ -95,7 +95,7 @@ void loop
  This works by disabling PWM output on the IR send pin and then calling
  `custom_delay_usec()` with the time specified.
 
-- enableIROut:
+### enableIROut:
 
  **Usage:**
  To enable IR output. the khz value controls the modulation frequency in
@@ -111,36 +111,15 @@ void loop
  Disables the Timer interrupt and then sets up PWM output on the send pin.
  Lastly, it sets up the carrier frequency using `khz`.
 
-- custom_delay_usec:
-
- **Usage:** Allows us to workaround Arduino's delayMicroseconds limit.
-
- (unsigned long uSecs)
-
- **Arguments:**
-
- uSecs:  : Specifies the duration of the delay.
-
- **Description:**
-
- A custom delay function that works by calling on micros() and checking for
- overflow.
-
 ## IRReceive
 
-- decode
+### decode
 
  **Usage:**
 
  Decodes the received IR message. Returns `1` if data is ready,
  otherwise returning `0`
 
- (decode_results *results)
- 
- **Arguments:**
-
- results:  a pointer to the decoded results
-
  **Description:**
 
- Decodes the received IR message and stores it in `results`
+ Decodes the received IR message and stores it in `IrReceiver.decodedIRData.*`
