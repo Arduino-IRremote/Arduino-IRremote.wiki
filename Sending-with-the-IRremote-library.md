@@ -2,7 +2,6 @@ The following example shows how to use the IRremote library to send an IR code. 
 
 ```cpp
 #include <IRremote.h>
-IRsend irsend;
 
 void setup()
 {
@@ -11,10 +10,7 @@ void setup()
 
 void loop() {
   if (Serial.read() != -1) {
-    for (int i = 0; i < 3; i++) {
-      irsend.sendSony(0xa90, 12); // Sony TV power code
-      delay(100);
-    }
+      IrSender.sendSony(1, 0x15, 3); // Sony TV power code
   }
 }
 ```
