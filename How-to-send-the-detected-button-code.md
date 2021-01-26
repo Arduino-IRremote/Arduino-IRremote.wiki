@@ -58,11 +58,8 @@ Using the detectd code:
 ```c
 #include <IRremote.h>
 
-int SEND_BUTTON_PIN = 12;
-
 void setup()
 {
-    IrSender.begin(true); // Enable feedback LED,
 }
 
 void loop() {
