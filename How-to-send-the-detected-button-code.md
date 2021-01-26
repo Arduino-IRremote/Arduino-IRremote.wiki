@@ -28,7 +28,7 @@ void loop() {
       case SONY: printDemo("sendSony"); break;
       case PANASONIC: printDemo("sendPanasonic"); break;
       case JVC: printDemo("sendJVC"); break;
-      case SAMSUNG: printDemo("sendSAMSUNG"); break;
+      case SAMSUNG: printDemo("sendSamsung"); break;
       case WHYNTER: printDemo("sendWhynter"); break;
       case LG: printDemo("sendLG"); break;
       case SHARP: printDemo("sendSharp"); break;
@@ -53,7 +53,7 @@ void printDemo(const char *functionName){
 ```
 
 
-Using the detectd code:
+Using the detected code:
 
 ```c
 #include <IRremote.h>
