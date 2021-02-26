@@ -2,10 +2,10 @@
 
 Since **.decode(&results)** has been deprecated, it's not possible to compare **results.value **to a raw HEX value
 in example 
-`  if (irrecv.decode(&results)){
-      if (results.value == 0x0020DFE817){
-        //perform an action
-      }`
+** if (irrecv.decode(&results)){**
+      **if (results.value == 0x0020DFE817){**
+        **//perform an action**
+      **}**
 
 IRrevieve.cpp.h module has the method **.decodedIRData.decodedRawData**  that makes possible a comparison between recived code and an internally  given HEX code as you can see in this snippet where different codes are used to turn ON/OFF the built in LED
 
