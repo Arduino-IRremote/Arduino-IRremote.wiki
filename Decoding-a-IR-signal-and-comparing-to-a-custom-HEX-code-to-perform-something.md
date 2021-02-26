@@ -1,6 +1,6 @@
 #Custom Hex Code recieve and performing an action 
 
-Since **.decode(&results)** has been deprecated, it's not possible to compare **results.value **to a raw HEX value
+Since `.decode(&results)` has been deprecated, it's not possible to use `results.value` to compare a raw HEX value 
 in example:
 
      if (irrecv.decode(&results)){
